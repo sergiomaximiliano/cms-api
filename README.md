@@ -24,6 +24,33 @@ php artisan serve
 
 ---
 
+Crear usuario inicial (opcional)
+
+crear el primer usuario manualmente con Tinker:
+
+php artisan tinker
+
+Luego ejecutar:
+
+\App\Models\User::create([
+    'name' => 'Admin',
+    'email' => 'admin@test.com',
+    'password' => bcrypt('123456'),
+    'role' => 'admin',
+    'status' => 'active'
+]);
+
+Este usuario puede utilizarse para autenticarse en:
+
+POST /api/login
+
+Credenciales:
+
+email: admin@test.com
+password: 123456
+
+--------------
+
 Autenticación
 
 Login
@@ -34,14 +61,13 @@ Body:
 
 ```json
 {
-  "email": "test@example.com",
-  "password": "password"
+  "email": "admin@test.com",
+  "password": "123456"
 }
 ```
 
 Usar el token en headers:
 
-```
 Authorization: Bearer {token}
 ```
 
